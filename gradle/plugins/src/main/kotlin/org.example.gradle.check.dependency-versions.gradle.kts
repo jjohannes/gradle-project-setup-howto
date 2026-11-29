@@ -17,7 +17,7 @@ tasks.register<JavaVersionConsistencyCheck>("checkVersionConsistency") {
 
 tasks.named("qualityCheck") { dependsOn(tasks.named("checkVersionConsistency")) }
 
-tasks.named("qualityGate") { dependsOn(tasks.named("checkVersionConsistency")) }
+tasks.named("qualityFix") { dependsOn(tasks.named("checkVersionConsistency")) }
 
 val latestReleases =
     configurations.dependencyScope("dependencyVersionUpgrades") {

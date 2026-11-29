@@ -27,7 +27,7 @@ class ConventionPluginTest {
     }
 
     @Test
-    fun `qualityGate sorts dependencies of a library`() {
+    fun `qualityFix sorts dependencies of a library`() {
         val p = GradleProject().withMinimalStructure()
         p.catalog("""
             [libraries]
@@ -55,7 +55,7 @@ class ConventionPluginTest {
             }
         """.trimIndent())
 
-        p.qualityGate()
+        p.qualityFix()
 
         assertThat(buildFile).hasContent("""
             plugins {
@@ -71,7 +71,7 @@ class ConventionPluginTest {
     }
 
     @Test
-    fun `qualityGate fails for wrong dependency scopes`() {
+    fun `qualityFix fails for wrong dependency scopes`() {
         val p = GradleProject().withMinimalStructure()
         p.catalog("""
             [libraries]
@@ -97,7 +97,7 @@ class ConventionPluginTest {
             }
         """.trimIndent())
 
-        val result = p.failQualityGate()
+        val result = p.failQualityFix()
 
         assertThat(result.output).contains("""
             Unused dependencies which should be removed:

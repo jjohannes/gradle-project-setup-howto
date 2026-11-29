@@ -10,4 +10,4 @@ spotless { lineEndings = LineEnding.UNIX }
 
 tasks.named("qualityCheck") { dependsOn(tasks.spotlessCheck) }
 
-tasks.named("qualityGate") { dependsOn(tasks.spotlessApply) }
+tasks.named("qualityFix") { dependsOn(tasks.spotlessApply) }

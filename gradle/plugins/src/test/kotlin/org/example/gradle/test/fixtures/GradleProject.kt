@@ -86,9 +86,9 @@ class GradleProject {
 
     fun build(): BuildResult = runner(listOf("build")).build()
 
-    fun qualityGate(): BuildResult = runner(listOf("qualityGate")).build()
+    fun qualityFix(): BuildResult = runner(listOf("qualityFix")).build()
 
-    fun failQualityGate(): BuildResult = runner(listOf("qualityGate")).buildAndFail()
+    fun failQualityFix(): BuildResult = runner(listOf("qualityFix")).buildAndFail()
 
     private fun runner(args: List<String>) = GradleRunner.create()
         .forwardOutput()

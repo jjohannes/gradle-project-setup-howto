@@ -36,4 +36,4 @@ tasks.withType<AbstractArchiveTask>().configureEach {
 // in their daily work.
 tasks.named("qualityCheck") { dependsOn(tasks.withType<JavaCompile>()) }
 
-tasks.named("qualityGate") { dependsOn(tasks.withType<JavaCompile>()) }
+tasks.named("qualityFix") { dependsOn(tasks.withType<JavaCompile>()) }

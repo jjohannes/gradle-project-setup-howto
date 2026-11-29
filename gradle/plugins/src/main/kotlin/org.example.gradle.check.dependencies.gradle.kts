@@ -16,7 +16,7 @@ tasks.named("qualityCheck") {
     dependsOn(tasks.withType<ProjectHealthTask>())
 }
 
-tasks.named("qualityGate") {
+tasks.named("qualityFix") {
     dependsOn(tasks.detectCollisions)
     dependsOn(tasks.withType<ProjectHealthTask>())
 }

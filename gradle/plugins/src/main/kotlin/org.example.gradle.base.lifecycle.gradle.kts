@@ -14,7 +14,7 @@ tasks.register("qualityCheck") {
     dependsOn(tasks.assemble)
 }
 
-tasks.register("qualityGate") {
+tasks.register("qualityFix") {
     group = "build"
     description = "Runs checks and auto-corrects (without executing tests)"
     dependsOn(tasks.assemble)
