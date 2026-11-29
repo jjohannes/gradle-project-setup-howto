@@ -15,7 +15,6 @@ testing.suites.register<JvmTestSuite>("testEndToEnd") {
     }
     targets.named("testEndToEnd") {
         testTask {
-            group = "build"
             options {
                 this as JUnitPlatformOptions
                 excludeTags("slow")
@@ -25,7 +24,6 @@ testing.suites.register<JvmTestSuite>("testEndToEnd") {
     // Add a second task for the endToEndTest suite
     targets.register("testEndToEndSlow") {
         testTask {
-            group = "build"
             options {
                 this as JUnitPlatformOptions
                 includeTags("slow")

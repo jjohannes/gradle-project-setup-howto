@@ -9,13 +9,11 @@ if (gradle.startParameter.taskNames.isEmpty()) {
 }
 
 tasks.register("qualityCheck") {
-    group = "verification"
     description = "Runs checks (without executing tests)"
     dependsOn(tasks.assemble)
 }
 
 tasks.register("qualityFix") {
-    group = "build"
     description = "Runs checks and auto-corrects (without executing tests)"
     dependsOn(tasks.assemble)
 }
@@ -25,25 +23,20 @@ tasks.check { dependsOn(tasks.named("qualityCheck")) }
 // Cleanup the 'build' group by removing all tasks developers usually do not need to call directly
 afterEvaluate {
     tasks.configureEach {
-        if (name in listOf("buildDependents", "buildNeeded", "classes")) {
+        if (group?.lowercase() !in setOf("help")) {
             group = null
         }
-        if (name.endsWith("Classes")) {
-            group = null
-        }
-        if (this is Jar) {
-            group = null
+        if (name in setOf("assemble", "qualityCheck", "qualityFix", "build", "run")) {
+            group = "build"
         }
         if (this is Test) {
             group = "build"
         }
-        // added by Kotlin if used
-        if (name in listOf("buildKotlinToolingMetadata", "kotlinSourcesJar")) {
-            group = null
+        if (name in setOf("wrapper", "updateDaemonJvm")) {
+            group = "build setup"
         }
-        // added by Spring Boot plugin if used
-        if (name in listOf("resolveMainClassName", "resolveTestMainClassName")) {
-            group = null
+        if (name in setOf("reason")) {
+            group = "help"
         }
     }
 }
